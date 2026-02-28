@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>James Mercer — Life & Business Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #f7f4ef;
+    --dark: #141410;
+    --muted: #7a7a72;
+    --accent: #c8a96e;
+    --light-border: #e8e4dc;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--dark);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--dark);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.08s ease, width 0.3s, height 0.3s, opacity 0.3s;
+    transform: translate(-14px, -14px);
+  }
+  body:hover .cursor-ring { opacity: 1; }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 28px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: transparent;
+    transition: background 0.4s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(12px);
+    padding: 18px 60px;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--dark);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 40px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 400;
+    color: var(--muted); text-decoration: none;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 1px; background: var(--dark);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500;
+    color: var(--dark); text-decoration: none;
+    letter-spacing: 0.06em;
+    border: 1px solid var(--dark);
+    padding: 10px 24px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--dark); color: var(--cream); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 100px;
+  }
+  .hero-left {
+    padding: 80px 60px 80px 60px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+  }
+  .hero-tag {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--accent);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--muted);
+  }
+  .hero-desc {
+    font-size: 16px; font-weight: 300;
+    color: var(--muted); line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 48px;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-actions {
+    display: flex; gap: 20px; align-items: center;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--dark); color: var(--cream);
+    padding: 16px 36px; font-size: 13px;
+    font-weight: 500; letter-spacing: 0.06em;
+    text-decoration: none; text-transform: uppercase;
+    transition: all 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-ghost {
+    font-size: 13px; font-weight: 400;
+    color: var(--muted); text-decoration: none;
+    letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--dark); }
+  .btn-ghost svg { transition: transform 0.3s; }
+  .btn-ghost:hover svg { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    opacity: 0; animation: fadeIn 1.2s 0.3s forwards;
+  }
+  .hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%);
+  }
+  .hero-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--cream) 0%, transparent 15%);
+  }
+  .hero-stat {
+    position: absolute; bottom: 60px; right: 60px;
+    background: var(--cream);
+    padding: 24px 32px;
+    border-left: 3px solid var(--accent);
+  }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    line-height: 1; color: var(--dark);
+  }
+  .hero-stat-label {
+    font-size: 12px; font-weight: 400;
+    color: var(--muted); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-top: 6px;
+  }
+
+  /* Marquee */
+  .marquee-wrap {
+    border-top: 1px solid var(--light-border);
+    border-bottom: 1px solid var(--light-border);
+    padding: 16px 0;
+    overflow: hidden;
+    background: var(--cream);
+  }
+  .marquee-track {
+    display: flex; gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); flex-shrink: 0;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .marquee-item span { color: var(--accent); font-size: 16px; }
+
+  /* About */
+  .about {
+    padding: 120px 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: center;
+  }
+  .about-left { position: relative; }
+  .about-img-wrap {
+    position: relative;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+  .about-img {
+    width: 100%; height: 100%;
+    object-fit: cover; filter: grayscale(15%);
+    transition: transform 0.6s ease;
+  }
+  .about-img-wrap:hover .about-img { transform: scale(1.04); }
+  .about-badge {
+    position: absolute; top: -20px; right: -20px;
+    width: 110px; height: 110px;
+    background: var(--dark);
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 2px;
+  }
+  .about-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; color: var(--cream);
+    line-height: 1;
+  }
+  .about-badge-label {
+    font-size: 9px; font-weight: 400;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); text-align: center;
+  }
+  .section-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--accent);
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300; line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  h2 em { font-style: italic; color: var(--muted); }
+  .body-text {
+    font-size: 15px; font-weight: 300;
+    color: var(--muted); line-height: 1.9;
+    margin-bottom: 16px;
+  }
+  .divider {
+    width: 40px; height: 1px;
+    background: var(--accent); margin: 32px 0;
+  }
+  .about-skills {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .skill-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--light-border);
+    font-size: 13px; font-weight: 400;
+    color: var(--dark);
+  }
+  .skill-row span { color: var(--muted); font-size: 12px; }
+
+  /* Services */
+  .services {
+    padding: 120px 60px;
+    background: var(--dark);
+    color: var(--cream);
+  }
+  .services-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 72px;
+  }
+  .services-header .section-label { color: var(--accent); }
+  .services-header .section-label::before { background: var(--accent); }
+  .services-header h2 { color: var(--cream); margin-bottom: 0; }
+  .services-header h2 em { color: #888; }
+  .services-link {
+    font-size: 13px; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s; padding-bottom: 8px;
+  }
+  .services-link:hover { color: var(--cream); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    padding: 48px 40px;
+    border: 1px solid #2a2a26;
+    transition: background 0.3s;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: #1c1c18; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    color: #2a2a26; line-height: 1;
+    margin-bottom: 32px;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: var(--accent); }
+  .service-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 400;
+    color: var(--cream); margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 14px; font-weight: 300;
+    color: #888; line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .service-price {
+    font-size: 13px; font-weight: 500;
+    color: var(--accent); letter-spacing: 0.06em;
+  }
+
+  /* Testimonials */
+  .testimonials {
+    padding: 120px 60px;
+  }
+  .testimonials-header { text-align: center; margin-bottom: 72px; }
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .testimonial-card {
+    padding: 40px;
+    border: 1px solid var(--light-border);
+    position: relative;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .testimonial-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 20px 60px rgba(200,169,110,0.08);
+  }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 300;
+    color: var(--light-border);
+    line-height: 0.6;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .testimonial-text {
+    font-size: 15px; font-weight: 300;
+    color: var(--dark); line-height: 1.85;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--light-border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--muted);
+    flex-shrink: 0;
+  }
+  .author-name {
+    font-size: 14px; font-weight: 500; color: var(--dark);
+  }
+  .author-role {
+    font-size: 12px; font-weight: 300; color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Process */
+  .process {
+    padding: 120px 60px;
+    background: #f0ece4;
+  }
+  .process-header { margin-bottom: 72px; }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .process-step {
+    padding: 48px 36px;
+    background: var(--cream);
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 300;
+    color: var(--light-border); line-height: 1;
+    margin-bottom: 24px;
+  }
+  .step-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400;
+    color: var(--dark); margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 13px; font-weight: 300;
+    color: var(--muted); line-height: 1.8;
+  }
+  .step-arrow {
+    position: absolute; top: 48px; right: -16px;
+    width: 32px; height: 32px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px; z-index: 1;
+  }
+  .process-step:last-child .step-arrow { display: none; }
+
+  /* Contact / Booking */
+  .contact {
+    padding: 120px 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 100px; align-items: start;
+  }
+  .contact-left h2 { margin-bottom: 16px; }
+  .contact-info {
+    margin-top: 48px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .contact-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: var(--dark); color: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .contact-item-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 4px;
+  }
+  .contact-item-value {
+    font-size: 15px; font-weight: 400; color: var(--dark);
+  }
+  .contact-form {
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: transparent;
+    border: none; border-bottom: 1px solid var(--light-border);
+    padding: 12px 0;
+    font-size: 15px; font-weight: 300;
+    color: var(--dark); font-family: 'Outfit', sans-serif;
+    outline: none; transition: border-color 0.3s;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--dark);
+  }
+  .form-group textarea { resize: none; height: 100px; }
+  .form-group select { cursor: pointer; }
+  .whatsapp-btn {
+    display: flex; align-items: center; gap: 12px;
+    background: #25D366; color: white;
+    padding: 16px 28px; text-decoration: none;
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.04em; transition: opacity 0.3s;
+    width: fit-content;
+  }
+  .whatsapp-btn:hover { opacity: 0.88; }
+
+  /* Footer */
+  footer {
+    background: var(--dark); color: var(--cream);
+    padding: 60px;
+    display: flex; justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #2a2a26;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300;
+    color: var(--cream);
+  }
+  .footer-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .footer-links a {
+    font-size: 12px; font-weight: 300;
+    color: #888; text-decoration: none;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-copy {
+    font-size: 12px; font-weight: 300;
+    color: #555; letter-spacing: 0.04em;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { height: 400px; }
+    .about, .contact { grid-template-columns: 1fr; gap: 60px; padding: 80px 24px; }
+    .services, .testimonials, .process { padding: 80px 24px; }
+    .services-grid, .testimonials-grid, .process-steps { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    footer { flex-direction: column; gap: 24px; text-align: center; padding: 40px 24px; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .step-arrow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">James Mercer</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book a Call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Business & Life Coach · Est. 2015</div>
+    <h1>Build a Life<br/>You <em>Actually</em><br/>Want.</h1>
+    <p class="hero-desc">I help driven professionals and entrepreneurs break through limitations, build clarity, and create businesses that run without burning them out.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book Free Discovery Call</a>
+      <a href="#services" class="btn-ghost">
+        View Services
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=80&fit=crop&crop=faces" alt="James Mercer" class="hero-img" />
+    <div class="hero-img-overlay"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">340+</div>
+      <div class="hero-stat-label">Lives Transformed</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>✦</span> Executive Coaching</div>
+    <div class="marquee-item"><span>✦</span> Business Strategy</div>
+    <div class="marquee-item"><span>✦</span> Mindset & Clarity</div>
+    <div class="marquee-item"><span>✦</span> Leadership Development</div>
+    <div class="marquee-item"><span>✦</span> Work-Life Balance</div>
+    <div class="marquee-item"><span>✦</span> Goal Architecture</div>
+    <div class="marquee-item"><span>✦</span> Executive Coaching</div>
+    <div class="marquee-item"><span>✦</span> Business Strategy</div>
+    <div class="marquee-item"><span>✦</span> Mindset & Clarity</div>
+    <div class="marquee-item"><span>✦</span> Leadership Development</div>
+    <div class="marquee-item"><span>✦</span> Work-Life Balance</div>
+    <div class="marquee-item"><span>✦</span> Goal Architecture</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80&fit=crop&crop=faces" alt="James Mercer" class="about-img"/>
+    </div>
+    <div class="about-badge">
+      <div class="about-badge-num">12</div>
+      <div class="about-badge-label">Years of<br/>Experience</div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="section-label reveal">About James</div>
+    <h2 class="reveal reveal-delay-1">Coaching built on<br/><em>real results.</em></h2>
+    <p class="body-text reveal reveal-delay-2">I spent 10 years in corporate leadership before I realized the system wasn't designed for people — it was designed for output. That realization changed everything for me, and now I help others make the same shift.</p>
+    <p class="body-text reveal reveal-delay-2">Today I work with founders, executives, and high-achievers who are successful on paper but know something deeper is missing. Together we find it.</p>
+    <div class="divider reveal"></div>
+    <div class="about-skills reveal reveal-delay-3">
+      <div class="skill-row">Executive & Leadership Coaching <span>ICF Certified</span></div>
+      <div class="skill-row">Business Growth Strategy <span>10+ Years</span></div>
+      <div class="skill-row">Mindset & Performance <span>NLP Practitioner</span></div>
+      <div class="skill-row">Work-Life Integration <span>Certified Coach</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label reveal">What I Offer</div>
+      <h2 class="reveal reveal-delay-1">Programmes<br/><em>designed for you.</em></h2>
+    </div>
+    <a href="#contact" class="services-link reveal">
+      All Programmes →
+    </a>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-title">Discovery Session</div>
+      <div class="service-desc">A single 90-minute deep dive to identify where you are, where you want to be, and the exact gap between the two.</div>
+      <div class="service-price">$150 · One Session</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <div class="service-title">90-Day Transformation</div>
+      <div class="service-desc">Weekly 1-on-1 sessions over 12 weeks. We go deep on your business, mindset, habits, and execute a real change plan.</div>
+      <div class="service-price">$2,400 · 3 Months</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <div class="service-title">Executive Retainer</div>
+      <div class="service-desc">Ongoing monthly partnership for leaders who need a thought partner available as challenges arise — not just weekly calls.</div>
+      <div class="service-price">$1,200 / Month</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="testimonials-header">
+    <div class="section-label reveal" style="justify-content:center">Client Results</div>
+    <h2 class="reveal reveal-delay-1">Real people.<br/><em>Real transformations.</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">Working with James was the turning point I'd been searching for. Within 60 days I had more clarity about my business than I'd had in 3 years of going it alone.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div>
+          <div class="author-name">Sarah Chen</div>
+          <div class="author-role">Founder, TechBridge Labs</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">I came in thinking I had a business problem. James helped me see it was a mindset problem. Three months later my revenue had doubled and I was actually enjoying work again.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">M</div>
+        <div>
+          <div class="author-name">Marcus Williams</div>
+          <div class="author-role">CEO, Williams Group</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <span class="quote-mark">"</span>
+      <p class="testimonial-text">Straightforward, honest, and incredibly insightful. James doesn't tell you what you want to hear — he tells you what you need to hear. That's rare and worth every penny.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div>
+          <div class="author-name">Aisha Patel</div>
+          <div class="author-role">Executive Director, Nexus</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header">
+    <div class="section-label reveal">How It Works</div>
+    <h2 class="reveal reveal-delay-1">Simple steps.<br/><em>Lasting change.</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Free Discovery Call</div>
+      <div class="step-desc">We spend 30 minutes understanding your goals, challenges, and whether we're the right fit for each other.</div>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <div class="step-title">Custom Roadmap</div>
+      <div class="step-desc">I design a personalised coaching plan built around your exact situation — no templates, no shortcuts.</div>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <div class="step-title">Weekly Sessions</div>
+      <div class="step-desc">Deep 1-on-1 sessions where we execute, iterate, and hold each other accountable to your commitments.</div>
+      <div class="step-arrow">→</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num">04</div>
+      <div class="step-title">Lasting Results</div>
+      <div class="step-desc">You leave with new systems, a new mindset, and the tools to keep growing long after our work together ends.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="reveal reveal-delay-1">Ready to start<br/><em>your journey?</em></h2>
+    <p class="body-text reveal reveal-delay-2">Book a free 30-minute discovery call. No pressure, no pitch — just an honest conversation about where you are and where you want to go.</p>
+    <div class="contact-info reveal reveal-delay-3">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">james@jamesmercer.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">London, UK · Available Worldwide</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-item-label">Response Time</div>
+          <div class="contact-item-value">Within 24 hours</div>
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/44123456789" class="whatsapp-btn reveal" style="margin-top:32px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+
+  <div class="contact-form reveal reveal-delay-1">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" placeholder="John" />
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" placeholder="Smith" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="john@example.com" />
+    </div>
+    <div class="form-group">
+      <label>I'm interested in</label>
+      <select>
+        <option>Discovery Session ($150)</option>
+        <option>90-Day Transformation ($2,400)</option>
+        <option>Executive Retainer ($1,200/mo)</option>
+        <option>Just exploring for now</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Tell me about your situation</label>
+      <textarea placeholder="What's your biggest challenge right now?"></textarea>
+    </div>
+    <button class="btn-primary" onclick="alert('Thank you! James will be in touch within 24 hours. 🙏')" style="border:none;cursor:pointer;width:100%;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;">
+      Send Message & Book Call →
+    </button>
+    <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px;font-weight:300">
+      Free 30-min call · No commitment · 100% confidential
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">James Mercer</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Results</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 James Mercer Coaching. All rights reserved.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
+    ring.style.transform = `translate(${e.clientX - 18}px, ${e.clientY - 18}px)`;
+  });
+  document.querySelectorAll('a, button, .service-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width = '56px'; ring.style.height = '56px'; ring.style.transform += ' translate(-10px,-10px)'; });
+    el.addEventListener('mouseleave', () => { ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
